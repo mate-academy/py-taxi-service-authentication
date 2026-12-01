@@ -6,4 +6,7 @@
 venv/
 .venv/
 .pytest_cache/
-**__pycache__/
+*.sqlite3
+__pycache__/
+HttpResponse
+*.sqlite

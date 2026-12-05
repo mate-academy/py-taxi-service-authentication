@@ -1,3 +1,16 @@
+{% if user.is_authenticated %}
+  <p class="mt-3">
+    User:
+    <a href="{% url 'taxi:driver-detail' pk=user.id %}">{{ user.username }}</a>
+  </p>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-link p-0">Logout</button>
+  </form>
+{% else %}
+  <p class="mt-3"><a href="{% url 'login' %}">Login</a></p>
+{% endif %}
+
 <ul class="sidebar-nav">
   <li><a href="{% url "taxi:index" %}">Home page</a></li>
   <li><a href="{% url "taxi:manufacturer-list" %}">Manufacturers</a></li>

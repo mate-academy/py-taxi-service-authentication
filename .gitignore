@@ -4,6 +4,11 @@
 .env
 .DS_Store
 venv/
-.venv/
 .pytest_cache/
 **__pycache__/
+*.pyc
+
+# Database files
+*.sqlite3
+*.sqlite
+*.db

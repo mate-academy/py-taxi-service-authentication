@@ -7,5 +7,8 @@ venv/
 .pytest_cache/
 **__pycache__/
 *.pyc
-app/db.sqlite3
-db.sqlite3
+
+# Database files
+*.sqlite3
+*.sqlite
+*.db

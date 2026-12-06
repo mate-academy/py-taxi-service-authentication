@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Login</h1>
-{% if form.errors %}
-<p class="text-danger">Invalid credentials</p>
-{% endif %}
-<form action="{% url "login" %}" method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <div>
-    <button class="btn btn-primary">Submit</button>
-  </div>
-  <input type="hidden" name="next" value="{{ next }}">
-</form>
+  <h1>Login</h1>
+  {% if form.errors %}
+    <p class="text-danger">Invalid credential</p>
+  {% endif %}
+  <form action="{% url "login" %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div>
+      <button class="btn btn-primary">Submit</button>
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+  </form>
 {% endblock  %}

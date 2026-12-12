@@ -64,12 +64,12 @@ def login_view(request: HttpRequest) -> HttpResponse:
         user = authenticate(request, username=username, password=password)
         if user:
             login(request, user)
-            return render(request, "taxi/login.html", {"user": user})
+            return render(request, "registration/login.html", {"user": user})
         else:
             error_content = {
                 "error": "Invalid credentials"
             }
-            return render(request, "taxi/login.html", context=error_content)
+            return render(request, "registration/login.html", context=error_content)
 
 
 @login_required

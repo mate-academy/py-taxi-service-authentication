@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{%  block content %}
+  <h1>LOGIN:</h1>
+  {% if form.error %}
+    <p>Invalid data.</p>
+  {% endif %}
+  <form action={% url 'login' %} method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <br>
+    <input type="submit" value="submit/wyślij">
+  </form>
+{% endblock %}

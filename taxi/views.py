@@ -69,7 +69,9 @@ def login_view(request: HttpRequest) -> HttpResponse:
             error_content = {
                 "error": "Invalid credentials"
             }
-            return render(request, "registration/login.html", context=error_content)
+            return render(
+                request, "registration/login.html", context=error_content
+            )
 
 
 @login_required

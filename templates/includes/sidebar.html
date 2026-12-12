@@ -4,11 +4,11 @@
       <a href="{% url 'taxi:driver-detail' driver.pk %}">{{ user.username }}</a>
     </li>
     <li>
-      <a href="{% url 'registration:logged_out' %}">Logout</a>
+      <a href="{% url 'logout' %}">Logout</a>
     </li>
   {% else %}
     <li>
-      <a href="{% url 'registration:login' %}">Login</a>
+      <a href="{% url 'login' %}">Login</a>
     </li>
   {% endif %}
   <li><a href="{% url 'taxi:index' %}">Home page</a></li>

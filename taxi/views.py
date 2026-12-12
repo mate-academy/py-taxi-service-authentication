@@ -64,7 +64,7 @@ def login_view(request: HttpRequest) -> HttpResponse:
         user = authenticate(request, username=username, password=password)
         if user:
             login(request, user)
-            return HttpResponseRedirect(reverse("taxi:index"))
+            return render(request, "taxi/login.html", {"user": user})
         else:
             error_content = {
                 "error": "Invalid credentials"

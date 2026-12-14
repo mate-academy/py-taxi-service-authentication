@@ -1,6 +1,23 @@
-<ul class="sidebar-nav">
-  <li><a href="{% url "taxi:index" %}">Home page</a></li>
-  <li><a href="{% url "taxi:manufacturer-list" %}">Manufacturers</a></li>
-  <li><a href="{% url "taxi:car-list" %}">Cars</a></li>
-  <li><a href="{% url "taxi:driver-list" %}">Drivers</a></li>
+<ul class="sidebar-nav list-group">
+  {% if user.is_authenticated %}
+    <li class="list-group-item">
+      User: <a href="{% url 'taxi:driver-detail' pk=user.id %}">{{ user.username }}</a>
+    </li>
+    <li class="list-group-item">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-link p-0">Logout</button>
+      </form>
+    </li>
+  {% else %}
+    <li class="list-group-item">
+      <a href="{% url 'login' %}">Login</a>
+    </li>
+  {% endif %}
+  <br>
+  <li class="list-group-item"><a href="{% url 'taxi:index' %}">Home</a></li>
+  <li class="list-group-item"><a href="{% url 'taxi:driver-list' %}">All drivers</a></li>
+  <li class="list-group-item"><a href="{% url 'taxi:car-list' %}">All cars</a></li>
+  <li class="list-group-item"><a href="{% url 'taxi:manufacturer-list' %}">All manufacturers</a></li>
 </ul>
+

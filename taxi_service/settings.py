@@ -70,6 +70,7 @@ TEMPLATES = [
     },
 ]
 
+LOGIN_REDIRECT_URL = "taxi:index"
 WSGI_APPLICATION = "taxi_service.wsgi.application"
 
 
